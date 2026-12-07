@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WhereDidMyMoneyGo – Subscription Detective</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#eef0f3;--card:#fff;--ink:#14213d;--mut:#5d667a;--line:#d5d9e2;--red:#c81d25;--redbg:#fde8e8;--hl:#ffe066;--ok:#1b7f4b;--okbg:#e3f5ea;--inp:#f6f7f9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1524;--card:#18203a;--ink:#eef1f8;--mut:#9aa4bd;--line:#2c3656;--red:#ff6b6b;--redbg:#3a1d26;--hl:#ffe066;--ok:#5ad08d;--okbg:#17352a;--inp:#101830;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1524;--card:#18203a;--ink:#eef1f8;--mut:#9aa4bd;--line:#2c3656;--red:#ff6b6b;--redbg:#3a1d26;--hl:#ffe066;--ok:#5ad08d;--okbg:#17352a;--inp:#101830;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;margin:0;line-height:1.1}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header p{color:var(--mut);margin:6px 0 0}
+h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+section{margin-top:28px}
+h2{font-size:22px;font-weight:800;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.case{position:relative;overflow:hidden;border-left:6px solid var(--red)}
+.case .big{font:800 44px/1 "Bricolage Grotesque",sans-serif;margin:6px 0}
+.stamp{position:absolute;right:14px;top:16px;transform:rotate(-9deg);border:3px solid var(--red);color:var(--red);font:800 18px "Bricolage Grotesque",sans-serif;padding:2px 10px;border-radius:4px;opacity:.9}
+.stamp.ok{border-color:var(--ok);color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stats div{background:var(--inp);border-radius:8px;padding:10px}
+.stats b{display:block;font-size:18px}
+.stats span,.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .l{min-width:0}.row .l b{display:block;overflow-wrap:anywhere}
+.amt{font-weight:700;white-space:nowrap}
+.leak{border-left:4px solid var(--red);background:var(--redbg);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.leak b{background:var(--hl);color:#14213d;padding:0 4px;border-radius:3px}
+.leak .s{color:var(--ok);font-weight:700}
+.warn{border-left:4px solid var(--hl);background:var(--inp);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.fine{border-left:4px solid var(--ok);background:var(--okbg);border-radius:8px;padding:10px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;color:var(--mut);display:block}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--inp);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:3px;min-height:44px}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 16px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.x{background:transparent;color:var(--mut);padding:6px 10px;min-height:36px;font-size:18px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hl);outline-offset:1px}
+.full{grid-column:1/-1}
+.tag{display:inline-block;font-size:12px;background:var(--inp);border:1px solid var(--line);border-radius:99px;padding:0 8px;margin-left:6px;color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.empty{color:var(--mut);padding:8px 0}
+@media (max-width:520px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.case .big{font-size:36px}}
+:root{--bg:#f7fff1;--card:#fff;--ink:#111;--mut:#59634f;--line:#e0ebd3;--red:#111;--redbg:#111;--hl:#c8f628;--ok:#3f8f00;--okbg:#eaffc2;--inp:#f3f9ec}
+body,h1,h2,h3,.case .big,.stamp,input,select,button{font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:var(--bg);overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;width:460px;height:460px;z-index:-1;pointer-events:none;background:radial-gradient(circle,#a9e61c 0%,rgba(169,230,28,.35) 40%,transparent 70%)}
+body::before{top:-170px;left:-150px}
+body::after{bottom:-200px;right:-170px}
+.top{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;margin-bottom:34px}
+.logo i{display:inline-block;width:8px;height:8px;background:#111;margin-right:3px}
+.logo i:last-of-type{margin-right:8px}
+header{position:relative;text-align:center}
+.dots{width:96px;height:56px;margin:0 auto 16px;background:radial-gradient(circle,#111 1.6px,transparent 2px) 0 0/12px 12px}
+h1{font-size:clamp(32px,8vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
+h1 mark{display:inline-block;background:#111;color:#c8f628;padding:0 .25em;margin-top:6px}
+header p{max-width:480px;margin:18px auto 0;font-size:14px}
+.ast{position:absolute;left:-14px;top:150px;width:92px;opacity:.85;pointer-events:none}
+@media (max-width:520px){.ast{display:none}}
+h2{font-weight:600;font-size:22px;letter-spacing:-.01em}
+h2::before{content:"";display:inline-block;width:12px;height:12px;background:#c8f628;border:2px solid #111;margin-right:10px;vertical-align:1px}
+.card{border-radius:16px;box-shadow:none}
+.case{background:#111;color:#fff;border:0;border-left:0}
+.case .big{color:#c8f628;font-weight:600;letter-spacing:-.03em}
+.case .mut{color:#b8c4aa}
+.case .stats div{background:#1f221b}
+.case .stats b{color:#fff;font-weight:600}
+.stamp,.stamp.ok{background:#c8f628;color:#111;border:0;border-radius:6px;padding:4px 12px;font-weight:700}
+.leak{background:#111;color:#f1fbe0;border-left:0;border-radius:14px;padding:14px 16px}
+.leak b{background:#c8f628;color:#111;font-weight:600}
+.leak .s{color:#c8f628;white-space:nowrap}
+.warn{border-left-color:#8ad100;border-radius:14px;background:#fff}
+.fine{border-radius:14px;border-left-color:#8ad100}
+.tag{background:#c8f628;color:#111;border:0;font-weight:500}
+button{background:#111;color:#c8f628;border-radius:10px}
+button.ghost{background:#fff;color:#111;border:1px solid #111}
+button.x{background:transparent;color:var(--mut);border:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #111}
+input,select{background:#fff;border-radius:10px}
+.row{border-top-color:var(--line)}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><span class="logo"><i></i><i></i><i></i>WhereDidMyMoneyGo</span><span>Subscription Detective</span></div>
+<header>
+<svg class="ast" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4V96M4 50H96M18 18L82 82M82 18L18 82" stroke="#8ad100" stroke-width="3" fill="none"/></svg>
+<div class="dots" aria-hidden="true"></div>
+<h1>Find out where your money<br><mark>quietly leaks</mark></h1>
+<p>Add what you pay for, log small daily buys, and let the detective show what you can cut.</p>
+</header>
+
+<section id="case"></section>
+
+<section>
+<h2>Money Leak Detector</h2>
+<div id="leaks"></div>
+</section>
+
+<section>
+<h2>Coming up in the next 30 days</h2>
+<div class="card" id="upcoming"></div>
+</section>
+
+<section>
+<h2>Subscriptions</h2>
+<div class="card" id="subs"></div>
+<details class="card" style="margin-top:10px" open>
+<summary>Add a subscription</summary>
+<div class="grid">
+<label class="full">Name<input id="sn" placeholder="Netflix, Spotify, gym…"></label>
+<label>Amount (RM)<input id="sa" type="number" inputmode="decimal" min="0" step="0.01"></label>
+<label>Billed<select id="sc"><option value="monthly">Monthly</option><option value="yearly">Yearly</option><option value="weekly">Weekly</option></select></label>
+<label>Next payment<input id="sd" type="date"></label>
+<label>Category<select id="sk"><option>Streaming</option><option>Music</option><option>Gaming</option><option>Apps</option><option>Fitness</option><option>Cloud</option><option>Other</option></select></label>
+<label class="full">How often do you really use it?<select id="su"><option value="often">Often</option><option value="sometimes">Sometimes</option><option value="rarely">Rarely</option><option value="never">Never</option></select></label>
+<div class="full"><button id="addsub">Add subscription</button></div>
+</div>
+</details>
+</section>
+
+<section>
+<h2>Small daily buys</h2>
+<div class="card" id="buys"></div>
+<details class="card" style="margin-top:10px" open>
+<summary>Log a purchase</summary>
+<div class="grid">
+<label class="full">What did you buy?<input id="bn" placeholder="Kopi ais, bubble tea, Grab…"></label>
+<label>Amount (RM)<input id="ba" type="number" inputmode="decimal" min="0" step="0.01"></label>
+<label>Date<input id="bd" type="date"></label>
+<label class="full">Category<select id="bk"><option>Food and drink</option><option>Transport</option><option>Snacks</option><option>Shopping</option><option>Other</option></select></label>
+<div class="full"><button id="addbuy">Log purchase</button></div>
+</div>
+</details>
+</section>
+
+<div class="acts">
+<button class="ghost" id="demo">Load sample data</button>
+<button class="ghost" id="copy">Copy my summary</button>
+<button class="ghost" id="clear">Clear everything</button>
+</div>
+<p class="mut" id="msg" role="status"></p>
+<p class="mut">Your data stays in this browser only. Nothing is sent anywhere.</p>
+</main>
+<script>
+var S={subs:[],buys:[]};
+try{var r=localStorage.getItem('wdmmg');if(r)S=JSON.parse(r)}catch(e){}
+function save(){try{localStorage.setItem('wdmmg',JSON.stringify(S))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var rm=function(n){return 'RM '+n.toFixed(2)};
+var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+var today=new Date();today.setHours(0,0,0,0);
+var D=function(s){return new Date(s+'T00:00:00')};
+var add=function(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x};
+function mo(s){return s.cycle==='weekly'?s.amt*52/12:s.cycle==='yearly'?s.amt/12:s.amt}
+function nextDue(s){var d=D(s.next),n=0;while(d<today&&n++<500){if(s.cycle==='weekly')d.setDate(d.getDate()+7);else if(s.cycle==='yearly')d.setFullYear(d.getFullYear()+1);else d.setMonth(d.getMonth()+1)}return d}
+function fmt(d){return d.toLocaleDateString('en-MY',{day:'numeric',month:'short'})}
+
+function detect(){
+var L=[],U=[];
+S.subs.forEach(function(s){
+ if(s.use==='never')L.push({t:'<b>'+esc(s.name)+'</b> — you said you never use it. You’re paying '+rm(mo(s))+' a month for nothing.',save:mo(s)});
+ else if(s.use==='rarely')L.push({t:'<b>'+esc(s.name)+'</b> — rarely used, but it costs '+rm(mo(s)*12)+' a year. Pause it and resubscribe when you need it.',save:mo(s)});
+});
+var cats={};S.subs.forEach(function(s){if(s.cat==='Streaming'||s.cat==='Music'||s.cat==='Cloud'||s.cat==='Gaming'){(cats[s.cat]=cats[s.cat]||[]).push(s)}});
+Object.keys(cats).forEach(function(k){var a=cats[k];if(a.length>1){a.sort(function(x,y){return mo(x)-mo(y)});
+ var flagged=a.some(function(s){return s.use==='never'||s.use==='rarely'});
+ if(!flagged)L.push({t:'You have '+a.length+' <b>'+esc(k)+'</b> subscriptions ('+a.map(function(s){return esc(s.name)}).join(', ')+'). Do you need them all? Try rotating one month at a time, or split a family plan with friends.',save:mo(a[0])})}});
+var cut=today.getTime()-30*864e5,bn={};
+S.buys.forEach(function(b){if(D(b.date).getTime()>=cut){var k=b.name.trim().toLowerCase();(bn[k]=bn[k]||{n:b.name,c:0,sum:0});bn[k].c++;bn[k].sum+=b.amt}});
+Object.keys(bn).forEach(function(k){var h=bn[k];if(h.c>=6)L.push({t:'<b>'+esc(h.n)+'</b> — '+h.c+' times in 30 days, '+rm(h.sum)+' total. That’s '+rm(h.sum*12)+' a year. Cutting it by half saves '+rm(h.sum/2)+' a month.',save:h.sum/2})});
+var cat={};S.buys.forEach(function(b){(cat[b.cat]=cat[b.cat]||[]).push(b)});
+Object.keys(cat).forEach(function(k){var a=cat[k];if(a.length>=4)a.forEach(function(b){var o=a.filter(function(x){return x!==b}),avg=o.reduce(function(s,x){return s+x.amt},0)/o.length;if(b.amt>=avg*3&&b.amt>=15)U.push('<b>'+esc(b.name)+'</b> on '+fmt(D(b.date))+' cost '+rm(b.amt)+'. Your usual '+esc(k.toLowerCase())+' purchase is about '+rm(avg)+'.')})});
+var days={};S.buys.forEach(function(b){days[b.date]=(days[b.date]||0)+b.amt});
+var dk=Object.keys(days);if(dk.length>=5){var tot=dk.reduce(function(s,k){return s+days[k]},0),av=tot/dk.length;dk.forEach(function(k){if(days[k]>=av*2.5&&days[k]>=30)U.push('<b>'+fmt(D(k))+'</b> was a big spend day: '+rm(days[k])+' versus your '+rm(av)+' daily average.')})}
+return{L:L,U:U,save:L.reduce(function(s,l){return s+l.save},0)}
+}
+
+function render(){
+var d=detect(),m=S.subs.reduce(function(s,x){return s+mo(x)},0);
+var w=S.buys.filter(function(b){return D(b.date).getTime()>=today.getTime()-30*864e5}).reduce(function(s,b){return s+b.amt},0);
+var empty=!S.subs.length&&!S.buys.length;
+$('case').innerHTML='<div class="card case">'+(empty?'':'<div class="stamp'+(d.save>0?'':' ok')+'">'+(d.save>0?'BOCOR!':'CLEAN')+'</div>')+
+ '<span class="mut">Money you could save each month</span><div class="big">'+rm(d.save)+'</div>'+
+ '<span class="mut">That is '+rm(d.save*12)+' a year.'+(empty?' Add a subscription or load sample data to start the investigation.':'')+'</span>'+
+ '<div class="stats"><div><b>'+rm(m)+'</b><span>subscriptions per month</span></div><div><b>'+rm(m*12)+'</b><span>subscriptions per year</span></div><div><b>'+rm(w)+'</b><span>small buys, last 30 days</span></div></div></div>';
+var h='';
+d.L.forEach(function(l){h+='<div class="leak">'+l.t+' <span class="s">Save '+rm(l.save)+'/month</span></div>'});
+if(d.U.length){h+='<h3 style="margin:14px 0 8px;font-size:17px">Unusual spending</h3>';d.U.forEach(function(u){h+='<div class="warn">'+u+'</div>'})}
+if(!d.L.length&&!d.U.length)h=empty?'<div class="card empty">No clues yet. Add your subscriptions and daily buys, and the detector will flag leaks.</div>':'<div class="fine">No leaks found. Keep logging and check again next week.</div>';
+$('leaks').innerHTML=h;
+var up=S.subs.map(function(s){return{s:s,d:nextDue(s)}}).filter(function(x){return x.d<=add(today,30)}).sort(function(a,b){return a.d-b.d});
+var ut=up.reduce(function(s,x){return s+x.s.amt},0);
+$('upcoming').innerHTML=up.length?up.map(function(x){var n=Math.round((x.d-today)/864e5);return'<div class="row"><div class="l"><b>'+esc(x.s.name)+'</b><span class="mut">'+fmt(x.d)+' · '+(n===0?'today':n===1?'tomorrow':'in '+n+' days')+'</span></div><span class="amt">'+rm(x.s.amt)+'</span></div>'}).join('')+'<div class="row"><b>Total due</b><span class="amt">'+rm(ut)+'</span></div>':'<div class="empty">Nothing due in the next 30 days.</div>';
+$('subs').innerHTML=S.subs.length?S.subs.map(function(s,i){return'<div class="row"><div class="l"><b>'+esc(s.name)+'<span class="tag">'+esc(s.cat)+'</span></b><span class="mut">'+rm(s.amt)+' '+s.cycle+' · used '+s.use+'</span></div><span class="amt">'+rm(mo(s))+'/mo</span><button class="x" aria-label="Delete '+esc(s.name)+'" onclick="delSub('+i+')">×</button></div>'}).join(''):'<div class="empty">No subscriptions yet.</div>';
+var bs=S.buys.map(function(b,i){return{b:b,i:i}}).sort(function(a,b){return b.b.date<a.b.date?-1:1}).slice(0,12);
+$('buys').innerHTML=bs.length?bs.map(function(x){return'<div class="row"><div class="l"><b>'+esc(x.b.name)+'</b><span class="mut">'+fmt(D(x.b.date))+' · '+esc(x.b.cat)+'</span></div><span class="amt">'+rm(x.b.amt)+'</span><button class="x" aria-label="Delete '+esc(x.b.name)+'" onclick="delBuy('+x.i+')">×</button></div>'}).join('')+(S.buys.length>12?'<div class="mut">Showing the latest 12 of '+S.buys.length+'.</div>':''):'<div class="empty">No purchases logged yet.</div>';
+save();
+}
+function say(t){$('msg').textContent=t}
+function delSub(i){S.subs.splice(i,1);render()}
+function delBuy(i){S.buys.splice(i,1);render()}
+$('addsub').onclick=function(){var n=$('sn').value.trim(),a=parseFloat($('sa').value);
+ if(!n||!(a>0)||!$('sd').value){say('Add a name, an amount above 0 and the next payment date.');return}
+ S.subs.push({name:n,amt:a,cycle:$('sc').value,next:$('sd').value,cat:$('sk').value,use:$('su').value});
+ $('sn').value='';$('sa').value='';say('Added '+n+'.');render()};
+$('addbuy').onclick=function(){var n=$('bn').value.trim(),a=parseFloat($('ba').value);
+ if(!n||!(a>0)){say('Add what you bought and an amount above 0.');return}
+ S.buys.push({name:n,amt:a,date:$('bd').value||iso(today),cat:$('bk').value});
+ $('bn').value='';$('ba').value='';say('Logged '+n+'.');render()};
+$('demo').onclick=function(){
+ var f=function(n){return iso(add(today,n))};
+ S.subs=[{name:'Netflix',amt:17,cycle:'monthly',next:f(3),cat:'Streaming',use:'sometimes'},{name:'Disney+ Hotstar',amt:14.9,cycle:'monthly',next:f(9),cat:'Streaming',use:'rarely'},{name:'Spotify Student',amt:6.9,cycle:'monthly',next:f(12),cat:'Music',use:'often'},{name:'Gym membership',amt:80,cycle:'monthly',next:f(5),cat:'Fitness',use:'never'},{name:'iCloud 200GB',amt:11.9,cycle:'monthly',next:f(20),cat:'Cloud',use:'often'},{name:'Canva Pro',amt:249,cycle:'yearly',next:f(18),cat:'Apps',use:'rarely'}];
+ S.buys=[];for(var i=1;i<=30;i++){if(i%5!==0)S.buys.push({name:'Kopi ais',amt:4.5,date:f(-i),cat:'Food and drink'});if(i%4===0)S.buys.push({name:'Bubble tea',amt:12.9,date:f(-i),cat:'Food and drink'});if(i%3===0)S.buys.push({name:'Nasi lemak',amt:6,date:f(-i),cat:'Food and drink'});if(i%7===0)S.buys.push({name:'Grab',amt:11,date:f(-i),cat:'Transport'})}
+ S.buys.push({name:'Grab to KLIA',amt:68,date:f(-6),cat:'Transport'});
+ say('Sample data loaded. Clear everything to start with your own.');render()};
+$('clear').onclick=function(){if($('clear').dataset.sure){S={subs:[],buys:[]};$('clear').textContent='Clear everything';delete $('clear').dataset.sure;say('Everything cleared.');render()}else{$('clear').dataset.sure=1;$('clear').textContent='Tap again to confirm';say('This deletes all your subscriptions and purchases.')}};
+$('copy').onclick=function(){var d=detect(),m=S.subs.reduce(function(s,x){return s+mo(x)},0);
+ var t='My WhereDidMyMoneyGo report\nSubscriptions: '+rm(m)+'/month ('+rm(m*12)+'/year)\nPossible savings: '+rm(d.save)+'/month\n'+d.L.map(function(l){return '- '+l.t.replace(/<[^>]+>/g,'')}).join('\n');
+ try{navigator.clipboard.writeText(t).then(function(){say('Summary copied. Share it with your housemates.')},function(){say('Could not copy. Your browser blocked it.')})}catch(e){say('Could not copy. Your browser blocked it.')}};
+$('bd').value=iso(today);$('sd').value=iso(add(today,7));
+render();
+</script>
+</body>
+</html>
