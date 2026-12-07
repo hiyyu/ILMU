@@ -113,6 +113,22 @@ main{padding-bottom:130px}
 .tabs a:focus-visible{outline:3px solid #111}
 #msg{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;max-width:560px;margin:0 auto;background:#111;color:#c8f628;padding:10px 14px;border-radius:12px;font-size:14px}
 #msg:empty{display:none}
+.lp{text-align:center;padding-top:10px}
+.lp h1{text-align:center}
+.lead{max-width:520px;margin:16px auto;color:var(--mut)}
+.acts.c{justify-content:center}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:#111;color:#c8f628;font-weight:700;text-decoration:none}
+.cta:focus-visible{outline:3px solid #111;outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.steps .n{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#c8f628;margin-bottom:10px}
+.steps p{margin:6px 0 0}
+.priv{background:#111;color:#fff;border-radius:16px;padding:20px}
+.priv b{color:#c8f628}
+.lpg .tabs{display:none}
+#buy-pages{justify-content:center;align-items:center}
+#buy-pages button{min-width:42px}
+#buy-pages button[aria-current="page"]{background:#111;color:#c8f628}
+@media (max-width:600px){.steps{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -124,8 +140,21 @@ main{padding-bottom:130px}
 <h1>Find out where your money<br><mark>quietly leaks</mark></h1>
 <p>Drop in your bank or e-wallet statement. The detective finds your subscriptions, small habits and leaks for you.</p>
 </header>
-<div id="cloud" class="mut" style="text-align:center;margin:-14px 0 18px" role="status"></div>
 
+<div class="page" id="p-welcome">
+<div class="top"></span><a href="#home" style="color:inherit">Skip to app</a></div>
+<section class="lp"><div class="dots" aria-hidden="true"></div>
+<h1>Where did your <mark>money go?</mark></h1>
+<p class="lead">Add your bank statement and the Subscription Detective finds forgotten subscriptions, small daily habits and unusual spending, then shows how much you could save.</p>
+<div class="acts c"><a class="cta" href="#add">Add my statement</a><button class="ghost" id="lsample">Try sample data</button></div></section>
+<section><div class="card case"><div class="stamp">BOCOR!</div><span class="mut">Example: money you could save each month</span><div class="big">RM 111.60</div><span class="mut">That is RM 1,339.20 a year.</span></div></section>
+<section><h2>How it works</h2><div class="steps">
+<div class="card"><b class="n">1</b><b>Add a statement</b><p class="mut">Upload a PDF or CSV from Maybank, CIMB, Touch ’n Go or GrabPay.</p></div>
+<div class="card"><b class="n">2</b><b>Detective reads it</b><p class="mut">Repeating charges become subscriptions. Small buys are grouped and spikes are flagged.</p></div>
+<div class="card"><b class="n">3</b><b>Plug the leaks</b><p class="mut">See what to pause or cut, and what is due in the next 30 days.</p></div></div></section>
+<section><div class="priv"><b>Your statement stays with you.</b><p style="margin:6px 0 0;color:#b8c4aa">Statements are read in your browser, not uploaded. Sign in with Google to sync the parsed transactions to your Firebase account, or stay signed out to keep data on this device.</p></div></section>
+<section><p class="mut" style="text-align:center">Built for university students in Malaysia. ILMUcode: Jom Bina.</p></section>
+</div>
 <div class="page" id="p-home"><section id="case"></section><section>
 <h2>Money Leak Detector</h2>
 <div id="leaks"></div>
@@ -136,13 +165,18 @@ main{padding-bottom:130px}
 <h2>Subscriptions</h2>
 <div class="card" id="subs"></div>
 
-</section></div><div class="page" id="p-spend"><section><h2>Where it went</h2><div class="card" id="donut"></div></section><section>
-<h2>Small daily buys</h2>
+ </section></div><div class="page" id="p-spend"><section><h2>Where it went</h2>
+<label>Month analysis<select id="spend-month" aria-label="Select month to analyse"></select></label>
+<div class="card" id="month-summary" style="margin-top:10px"></div>
+<div class="card" id="donut" style="margin-top:10px"></div></section><section>
+<h2>Purchases</h2>
 <div class="card" id="buys"></div>
+<div class="acts" id="buy-pages" aria-label="Purchase pages"></div>
 
 </section></div><div class="page" id="p-add"><section>
 <h2>Import a statement</h2>
-<label class="bcard"><input type="file" id="file" accept=".csv,.txt,.tsv,text/csv,text/plain"><div class="chip"></div><b>Add your bank statement</b><span>Tap to choose a CSV from Maybank, CIMB, Touch ’n Go or GrabPay. It is read on your phone and never uploaded.</span></label>
+<label class="bcard"><input type="file" id="file" accept=".pdf,.csv,.txt,.tsv,application/pdf,text/csv,text/plain"><div class="chip"></div><b>Add your bank statement</b><span>Tap to choose a PDF or CSV statement from Maybank, CIMB, Touch ’n Go or GrabPay. The file stays on this device; parsed transactions sync only when you sign in.</span></label>
+<div id="pw" class="card" hidden style="margin-top:10px"><label>This PDF is locked. Enter its password (banks often use your IC number or date of birth, check your statement email).<input id="pwin" type="password" autocomplete="off"></label><div class="acts"><button id="pwgo">Unlock</button></div></div>
 <div class="acts"><button class="ghost" id="sample">Try a sample statement</button></div>
 <details class="card" style="margin-top:10px"><summary>Or paste statement text</summary><textarea id="paste" aria-label="Paste statement rows" placeholder="Date,Description,Debit,Credit&#10;03/11/2026,NETFLIX.COM,17.00,"></textarea><div class="acts"><button id="readpaste">Read pasted text</button></div></details>
 </section><section><h2>Add by hand</h2><div class="card" style="margin-top:12px"><h3>Add a subscription</h3>
@@ -151,7 +185,7 @@ main{padding-bottom:130px}
 <label>Amount (RM)<input id="sa" type="number" inputmode="decimal" min="0" step="0.01"></label>
 <label>Billed<select id="sc"><option value="monthly">Monthly</option><option value="yearly">Yearly</option><option value="weekly">Weekly</option></select></label>
 <label>Next payment<input id="sd" type="date"></label>
-<label>Category<select id="sk"><option>Streaming</option><option>Music</option><option>Gaming</option><option>Apps</option><option>Fitness</option><option>Cloud</option><option>Other</option></select></label>
+<label>Category<select id="sk"><option>Streaming</option><option>Music</option><option>Gaming</option><option>Learning</option><option>Apps</option><option>Fitness</option><option>Cloud</option><option>Other</option></select></label>
 <label class="full">How often do you really use it?<select id="su"><option value="often">Often</option><option value="sometimes">Sometimes</option><option value="rarely">Rarely</option><option value="never">Never</option></select></label>
 <div class="full"><button id="addsub">Add subscription</button></div>
 </div>
@@ -167,7 +201,7 @@ main{padding-bottom:130px}
 <button class="ghost" id="demo">Load sample data</button>
 <button class="ghost" id="copy">Copy my summary</button>
 <button class="ghost" id="clear">Clear everything</button>
-</div></section></div>
+</div><div class="card" style="margin-top:14px"><h3>Database sync</h3><p class="mut" id="cloud-status" role="status">Cloud sync is optional. Configure Firebase to enable it.</p><div class="acts"><button id="cloud-signin" hidden>Sign in with Google</button><button class="ghost" id="cloud-signout" hidden>Sign out</button><button class="ghost" id="export-data">Download backup</button><button class="ghost" id="import-data">Restore backup</button><input id="backup-file" type="file" accept=".json,application/json" hidden></div></div></section></div>
 
 
 
@@ -181,19 +215,32 @@ main{padding-bottom:130px}
 
 
 
-<p class="mut">Your data is saved on this device. If you sign in, a private copy is also kept in your own Firebase account. Statements are read on your phone and never uploaded.</p>
+<p class="mut">Signed-out data stays in this browser. Sign in to sync parsed transaction data with your Firebase account.</p>
 </main>
 <p id="msg" role="status"></p>
 <nav class="tabs" aria-label="Main"><a href="#home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#subs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"/></svg>Subscriptions</a><a href="#spend"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/></svg>Spending</a><a href="#add"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</a></nav>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script>
 var S={subs:[],buys:[]};
-try{var r=localStorage.getItem('wdmmg');if(r)S=JSON.parse(r)}catch(e){}
-function save(){try{localStorage.setItem('wdmmg',JSON.stringify(S))}catch(e){}}
+var FIREBASE_CONFIG={apiKey: "AIzaSyBZx38OAfU_ABNH8o3hIyq7zURIzYay2TU",
+  authDomain: "ilmu-f4bab.firebaseapp.com",
+  projectId: "ilmu-f4bab",
+  storageBucket: "ilmu-f4bab.firebasestorage.app",
+  messagingSenderId: "796666056677",
+  appId: "1:796666056677:web:a586e75c64d146767b290c",
+  measurementId: "G-FPF5KDEFHR"};
+try{var r=localStorage.getItem('wdmmg');if(r){var loaded=JSON.parse(r);if(loaded&&typeof loaded==='object')S=loaded}}catch(e){}
+if(!Array.isArray(S.subs))S.subs=[];
+if(!Array.isArray(S.buys))S.buys=[];
+if(!Array.isArray(S.tx))S.tx=[];
+function save(){try{localStorage.setItem('wdmmg',JSON.stringify(S))}catch(e){say('Could not save your data on this device. Check available browser storage.')}if(window.cloudSync)window.cloudSync()}
 var $=function(i){return document.getElementById(i)};
 var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var rm=function(n){return 'RM '+n.toFixed(2)};
 var iso=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 var today=new Date();today.setHours(0,0,0,0);
+var spendPage=1,spendMonth='all';
 var D=function(s){return new Date(s+'T00:00:00')};
 var add=function(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x};
 function mo(s){return s.cycle==='weekly'?s.amt*52/12:s.cycle==='yearly'?s.amt/12:s.amt}
@@ -206,7 +253,7 @@ S.subs.forEach(function(s){
  if(s.use==='never')L.push({t:'<b>'+esc(s.name)+'</b> — you said you never use it. You’re paying '+rm(mo(s))+' a month for nothing.',save:mo(s)});
  else if(s.use==='rarely')L.push({t:'<b>'+esc(s.name)+'</b> — rarely used, but it costs '+rm(mo(s)*12)+' a year. Pause it and resubscribe when you need it.',save:mo(s)});
 });
-var cats={};S.subs.forEach(function(s){if(s.cat==='Streaming'||s.cat==='Music'||s.cat==='Cloud'||s.cat==='Gaming'){(cats[s.cat]=cats[s.cat]||[]).push(s)}});
+var cats={};S.subs.forEach(function(s){if(s.cat==='Streaming'||s.cat==='Music'||s.cat==='Cloud'||s.cat==='Gaming'||s.cat==='Learning'){(cats[s.cat]=cats[s.cat]||[]).push(s)}});
 Object.keys(cats).forEach(function(k){var a=cats[k];if(a.length>1){a.sort(function(x,y){return mo(x)-mo(y)});
  var flagged=a.some(function(s){return s.use==='never'||s.use==='rarely'});
  if(!flagged)L.push({t:'You have '+a.length+' <b>'+esc(k)+'</b> subscriptions ('+a.map(function(s){return esc(s.name)}).join(', ')+'). Do you need them all? Try rotating one month at a time, or split a family plan with friends.',save:mo(a[0])})}});
@@ -224,39 +271,55 @@ function render(){
 var d=detect(),m=S.subs.reduce(function(s,x){return s+mo(x)},0);
 var w=S.buys.filter(function(b){return D(b.date).getTime()>=today.getTime()-30*864e5}).reduce(function(s,b){return s+b.amt},0);
 var empty=!S.subs.length&&!S.buys.length;
-$('case').innerHTML='<div class="card case">'+(empty?'':'<div class="stamp'+(d.save>0?'':' ok')+'">'+(d.save>0?'BOCOR!':'CLEAN')+'</div>')+
+$('case').innerHTML='<div class="card case">'+(empty?'':'<div class="stamp'+(d.save>0?'':' ok')+'">'+(d.save>0?'BOCOR!':S.subs.length?'REVIEW':'CLEAN')+'</div>')+
  '<span class="mut">Money you could save each month</span><div class="big">'+rm(d.save)+'</div>'+
  '<span class="mut">That is '+rm(d.save*12)+' a year.'+(empty?' <a href="#add" style="color:#c8f628">Add your statement to start.</a>':'')+'</span>'+
  '<div class="stats"><div><b>'+rm(m)+'</b><span>subscriptions per month</span></div><div><b>'+rm(m*12)+'</b><span>subscriptions per year</span></div><div><b>'+rm(w)+'</b><span>other spending, last 30 days</span></div></div></div>';
 var h='';
 d.L.forEach(function(l){h+='<div class="leak">'+l.t+' <span class="s">Save '+rm(l.save)+'/month</span></div>'});
 if(d.U.length){h+='<h3 style="margin:14px 0 8px;font-size:17px">Unusual spending</h3>';d.U.forEach(function(u){h+='<div class="warn">'+u+'</div>'})}
-if(!d.L.length&&!d.U.length)h=empty?'<div class="card empty">No clues yet. Add your subscriptions and daily buys, and the detector will flag leaks.</div>':'<div class="fine">No leaks found. Keep logging and check again next week.</div>';
+if(!d.L.length&&!d.U.length)h=empty?'<div class="card empty">No clues yet. Add your subscriptions and daily buys, and the detector will flag leaks.</div>':S.subs.length?'<div class="fine">You have '+rm(m)+' in subscriptions each month, but no savings are flagged yet. Subscriptions default to “sometimes”; choose “rarely” or “never” on the Subscriptions tab to estimate potential savings.</div>':'<div class="fine">No leaks found. Keep logging and check again next week.</div>';
 $('leaks').innerHTML=h;
 var up=S.subs.map(function(s){return{s:s,d:nextDue(s)}}).filter(function(x){return x.d<=add(today,30)}).sort(function(a,b){return a.d-b.d});
 var ut=up.reduce(function(s,x){return s+x.s.amt},0);
 $('upcoming').innerHTML=up.length?up.map(function(x){var n=Math.round((x.d-today)/864e5);return'<div class="row"><div class="l"><b>'+esc(x.s.name)+'</b><span class="mut">'+fmt(x.d)+' · '+(n===0?'today':n===1?'tomorrow':'in '+n+' days')+'</span></div><span class="amt">'+rm(x.s.amt)+'</span></div>'}).join('')+'<div class="row"><b>Total due</b><span class="amt">'+rm(ut)+'</span></div>':'<div class="empty">Nothing due in the next 30 days.</div>';
 $('subs').innerHTML=S.subs.length?S.subs.map(function(s,i){return'<div class="row"><div class="l"><b>'+esc(s.name)+'<span class="tag">'+esc(s.cat)+'</span>'+(s.auto?'<span class="tag">auto-found</span>':'')+'</b><span class="mut">'+rm(s.amt)+' '+s.cycle+'</span><span class="mut ask">How often do you use it?</span><select style="width:auto;min-height:36px;padding:4px 8px;margin-top:4px;display:block" aria-label="How often you use '+esc(s.name)+'" onchange="setUse('+i+',this.value)">'+['often','sometimes','rarely','never'].map(function(u){return'<option'+(u===s.use?' selected':'')+'>'+u+'</option>'}).join('')+'</select></div><span class="amt">'+rm(mo(s))+'/mo</span><button class="x" aria-label="Delete '+esc(s.name)+'" onclick="delSub('+i+')">×</button></div>'}).join(''):'<div class="empty">No subscriptions yet.</div>';
-var bs=S.buys.map(function(b,i){return{b:b,i:i}}).sort(function(a,b){return b.b.date<a.b.date?-1:1}).slice(0,12);
-$('buys').innerHTML=bs.length?bs.map(function(x){return'<div class="row"><div class="l"><b>'+esc(x.b.name)+'</b><span class="mut">'+fmt(D(x.b.date))+' · '+esc(x.b.cat)+'</span></div><span class="amt">'+rm(x.b.amt)+'</span><button class="x" aria-label="Delete '+esc(x.b.name)+'" onclick="delBuy('+x.i+')">×</button></div>'}).join('')+(S.buys.length>12?'<div class="mut">Showing the latest 12 of '+S.buys.length+'.</div>':''):'<div class="empty">No purchases logged yet.</div>';
-drawDonut();save();
+var monthSet={};S.buys.forEach(function(b){monthSet[b.date.slice(0,7)]=1});monthSet[iso(today).slice(0,7)]=1;
+var months=Object.keys(monthSet).sort().reverse();
+if(spendMonth!=='all'&&!monthSet[spendMonth])spendMonth='all';
+$('spend-month').innerHTML='<option value="all">All months</option>'+months.map(function(k){return'<option value="'+k+'">'+D(k+'-01').toLocaleDateString('en-MY',{month:'long',year:'numeric'})+'</option>'}).join('');
+$('spend-month').value=spendMonth;
+var monthBuys=S.buys.map(function(b,i){return{b:b,i:i}}).filter(function(x){return spendMonth==='all'||x.b.date.slice(0,7)===spendMonth}).sort(function(a,b){return a.b.date===b.b.date?b.i-a.i:(a.b.date<b.b.date?1:-1)});
+var monthSpent=monthBuys.reduce(function(sum,x){return sum+x.b.amt},0),pageCount=Math.max(1,Math.ceil(monthBuys.length/12));
+if(spendPage>pageCount)spendPage=pageCount;
+$('month-summary').innerHTML='<b>'+(spendMonth==='all'?'All saved months':D(spendMonth+'-01').toLocaleDateString('en-MY',{month:'long',year:'numeric'}))+'</b>: '+rm(monthSpent)+' across '+monthBuys.length+' purchases. Current subscriptions: '+rm(m)+'/month.';
+var start=(spendPage-1)*12,bs=monthBuys.slice(start,start+12);
+$('buys').innerHTML=bs.length?bs.map(function(x){return'<div class="row"><div class="l"><b>'+esc(x.b.name)+'</b><span class="mut">'+fmt(D(x.b.date))+' · '+esc(x.b.cat)+'</span></div><span class="amt">'+rm(x.b.amt)+'</span><button class="x" aria-label="Delete '+esc(x.b.name)+'" onclick="delBuy('+x.i+')">×</button></div>'}).join(''):'<div class="empty">No purchases in this month yet.</div>';
+var firstPage=Math.max(1,spendPage-2),lastPage=Math.min(pageCount,firstPage+4);firstPage=Math.max(1,lastPage-4);
+var pages='';if(firstPage>1)pages+='<button class="ghost" aria-label="Page 1" onclick="setSpendPage(1)">1</button><span>…</span>';
+for(var pi=firstPage;pi<=lastPage;pi++)pages+='<button class="ghost" aria-label="Page '+pi+'"'+(pi===spendPage?' aria-current="page"':'')+' onclick="setSpendPage('+pi+')">'+pi+'</button>';
+if(lastPage<pageCount)pages+='<span>…</span><button class="ghost" aria-label="Page '+pageCount+'" onclick="setSpendPage('+pageCount+')">'+pageCount+'</button>';
+$('buy-pages').innerHTML=pageCount>1?pages:'';
+drawDonut(monthBuys.map(function(x){return x.b}));save();
 }
 function say(t){$('msg').textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){$('msg').textContent=''},7000)}
 function setUse(i,v){S.subs[i].use=v;render()}
+function setSpendPage(page){spendPage=page;render()}
 function p2(n){return ('0'+n).slice(-2)}
 var PAL=['#111','#c8f628','#8ad100','#59634f','#b9d98a','#e0ebd3'];
-function drawDonut(){var cut=today.getTime()-30*864e5,by={},tot=0;
-S.buys.forEach(function(b){if(D(b.date).getTime()>=cut){by[b.cat]=(by[b.cat]||0)+b.amt;tot+=b.amt}});
+function drawDonut(buys){var by={},tot=0;
+buys.forEach(function(b){by[b.cat]=(by[b.cat]||0)+b.amt;tot+=b.amt});
 var sm=S.subs.reduce(function(s,x){return s+mo(x)},0);if(sm){by['Subscriptions']=sm;tot+=sm}
 var ks=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
 if(!tot){$('donut').innerHTML='<div class="empty">Add your statement above and your spending breakdown appears here.</div>';return}
 var off=0,c='',lg='';ks.forEach(function(k,i){var p=by[k]/tot*100,col=PAL[Math.min(i,PAL.length-1)];c+='<circle cx="21" cy="21" r="15.9155" fill="none" stroke="'+col+'" stroke-width="6" stroke-dasharray="'+p+' '+(100-p)+'" stroke-dashoffset="'+(25-off)+'"/>';off+=p;lg+='<div class="row"><span><i class="dot" style="background:'+col+'"></i>'+esc(k)+'</span><span class="amt">'+rm(by[k])+' <span class="mut">'+Math.round(p)+'%</span></span></div>'});
-$('donut').innerHTML='<div class="donut"><svg viewBox="0 0 42 42" width="200" height="200" role="img" aria-label="Spending by category, last 30 days">'+c+'<text x="21" y="20" text-anchor="middle" font-size="2.6" fill="#59634f">Spent</text><text x="21" y="25" text-anchor="middle" font-size="3.6" font-weight="600" fill="#111">RM '+Math.round(tot)+'</text></svg><div>'+lg+'</div></div>'}
+$('donut').innerHTML='<div class="donut"><svg viewBox="0 0 42 42" width="200" height="200" role="img" aria-label="Spending by category for the selected period, including one month of subscriptions">'+c+'<text x="21" y="20" text-anchor="middle" font-size="2.6" fill="#59634f">Spent</text><text x="21" y="25" text-anchor="middle" font-size="3.6" font-weight="600" fill="#111">RM '+Math.round(tot)+'</text></svg><div>'+lg+'<div class="mut">Selected purchases plus one month of subscriptions</div></div></div>'}
 var CK=[['Bills',/tnb|unifi|maxis|celcom|digi |umobile|indah water|syabas|air selangor/i],['Food and drink',/kopi|coffee|cafe|restor|mcd|kfc|starbucks|zus|tealive|chagee|foodpanda|grabfood|shopeefood|nasi|mamak|bakery|pizza|burger|makan|bubble|boba/i],['Transport',/grab|tng|touch ?n ?go|petronas|shell|petrol|mrt|lrt|rapid|parking|toll|bolt|indrive/i],['Shopping',/shopee|lazada|uniqlo|zalora|mr ?diy|watsons|guardian|tiktok/i]];
-var SK=[['Streaming',/netflix|disney|viu|hbo|astro|youtube|iqiyi|prime video/i],['Music',/spotify|apple music|joox/i],['Cloud',/icloud|google one|dropbox/i],['Apps',/canva|chatgpt|openai|adobe|notion|microsoft/i],['Fitness',/gym|anytime|fitness|celeste/i],['Gaming',/steam|playstation|xbox|nintendo|garena/i]];
+var SK=[['Streaming',/netflix|disney|viu|hbo|astro|youtube|iqiyi|prime video/i],['Music',/spotify|apple music|joox/i],['Cloud',/icloud|google one|dropbox/i],['Learning',/tryhackme/i],['Apps',/canva|chatgpt|openai|adobe|notion|microsoft/i],['Fitness',/gym|anytime|fitness|celeste/i],['Gaming',/steam|playstation|xbox|nintendo|garena/i]];
 function pick(n,list,def){for(var i=0;i<list.length;i++)if(list[i][1].test(n))return list[i][0];return def}
-function tc(n){return n.replace(/ +/g,' ').trim().toLowerCase().replace(/[a-z]/,function(c){return c.toUpperCase()}).replace(/ [a-z]/g,function(c){return c.toUpperCase()}).slice(0,28)}
-function nk(n){return n.toLowerCase().replace(/[^a-z ]/g,' ').replace(/ +/g,' ').trim().split(' ').slice(0,3).join(' ')}
+function tc(n){if(/tryhackme/.test(n.toLowerCase().replace(/[^a-z]/g,'')))return'TryHackMe';return n.replace(/ +/g,' ').trim().toLowerCase().replace(/[a-z]/,function(c){return c.toUpperCase()}).replace(/ [a-z]/g,function(c){return c.toUpperCase()}).slice(0,28)}
+function nk(n){if(/tryhackme/.test(n.toLowerCase().replace(/[^a-z]/g,'')))return'tryhackme';return n.toLowerCase().replace(/[^a-z ]/g,' ').replace(/ +/g,' ').trim().split(' ').slice(0,3).join(' ')}
+function txKey(x){return x.date+'|'+nk(x.name)+'|'+Number(x.amt).toFixed(2)}
 function pdate(s){var m,y;s=String(s||'');
 if(m=s.match(/([0-9]{4})[-/]([0-9]{1,2})[-/]([0-9]{1,2})/))return m[1]+'-'+p2(m[2])+'-'+p2(m[3]);
 if(m=s.match(/([0-9]{1,2})[- /]([A-Za-z]{3})[a-z]*[-, /]*([0-9]{2,4})/)){var mi='janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[2].toLowerCase());if(mi<0||mi%3)return null;y=m[3].length===2?'20'+m[3]:m[3];return y+'-'+p2(mi/3+1)+'-'+p2(m[1])}
@@ -278,25 +341,74 @@ else{var ac=H.a!=null?r[H.a]:null;if(ac==null)for(var j=0;j<r.length;j++){if(j!=
 if(ac==null)return;var v=num(ac);if(v<0)a=-v;else if(hasNeg||/cr$/i.test(ac.trim())||ac.charAt(0)==='+')isCr=true;else a=v}
 if(isCr||!(a>0)){cr++;return}
 tx.push({date:d,name:n.replace(/ +/g,' ').trim()||'Unknown',amt:a})});
-var g={},seen={},sN=0,bN=0;S.buys.forEach(function(b){seen[b.date+'|'+b.name+'|'+b.amt]=1});
-tx.forEach(function(x){var k=nk(x.name)||'other';(g[k]=g[k]||[]).push(x)});
+return analyse(tx,cr)}
+function analyse(tx,cr){var g={},historySeen={},seen={},sN=0,bN=0;
+S.tx.forEach(function(x){historySeen[txKey(x)]=1});
+tx.forEach(function(x){x.name=cleanName(x.name);var key=txKey(x);if(!historySeen[key]){S.tx.push(x);historySeen[key]=1}});
+S.tx.forEach(function(x){var k=nk(x.name)||'other';(g[k]=g[k]||[]).push(x)});
+S.buys.forEach(function(b){seen[txKey(b)]=1});
 Object.keys(g).forEach(function(k){var a=g[k].sort(function(x,y){return x.date<y.date?-1:1}),cyc=null;
 if(a.length>=2){var am=a.map(function(x){return x.amt}).sort(function(x,y){return x-y}),med=am[Math.floor(am.length/2)],gp=[];
 for(var i=1;i<a.length;i++)gp.push((D(a[i].date)-D(a[i-1].date))/864e5);gp.sort(function(x,y){return x-y});var mg=gp[Math.floor(gp.length/2)];
 if(a.every(function(x){return Math.abs(x.amt-med)<=med*.15})){if(mg>=26&&mg<=35)cyc='monthly';else if(mg>=6&&mg<=8&&a.length>=4)cyc='weekly';else if(mg>=355&&mg<=375)cyc='yearly'}}
+if(k==='tryhackme')cyc='monthly';
 if(cyc){var l=a[a.length-1],nd=D(l.date);if(cyc==='weekly')nd.setDate(nd.getDate()+7);else if(cyc==='yearly')nd.setFullYear(nd.getFullYear()+1);else nd.setMonth(nd.getMonth()+1);
-if(!S.subs.some(function(s){return nk(s.name)===k})){S.subs.push({name:tc(l.name),amt:l.amt,cycle:cyc,next:iso(nd),cat:pick(l.name,SK,'')||pick(l.name,CK,'')||'Other',use:'sometimes',auto:1});sN++}}
-else a.forEach(function(x){var key=x.date+'|'+tc(x.name)+'|'+x.amt;if(seen[key])return;seen[key]=1;S.buys.push({name:tc(x.name),amt:x.amt,date:x.date,cat:pick(x.name,CK,'Other')});bN++})});
+var existing=S.subs.filter(function(s){return nk(s.name)===k})[0];
+if(!existing){S.subs.push({name:tc(l.name),amt:l.amt,cycle:cyc,next:iso(nd),cat:pick(l.name,SK,'')||pick(l.name,CK,'')||'Other',use:'sometimes',auto:1});sN++}
+else if(existing.auto){existing.name=tc(l.name);existing.amt=l.amt;existing.cycle=cyc;existing.next=iso(nd);existing.cat=pick(l.name,SK,'')||existing.cat}
+a.forEach(function(x){delete seen[txKey(x)]});
+S.buys=S.buys.filter(function(b){return !a.some(function(x){return txKey(b)===txKey(x)})});
+}else a.forEach(function(x){var key=txKey(x);if(seen[key])return;seen[key]=1;S.buys.push({name:tc(x.name),amt:x.amt,date:x.date,cat:pick(x.name,CK,'Other')});bN++})});
 return{n:tx.length,s:sN,b:bN,c:cr}}
-function doImport(t){var r=readStatement(t);if(!r.n){say('No transactions found. Check that the file has a date column and amounts, or paste the rows instead.');render();return}
+function doImport(t){var r=readStatement(t);if(!r.n){var pp=pdfTx(t.replace(/\r/g,'').split('\n'));if(pp.tx.length)r=analyse(pp.tx,pp.cr)}if(!r.n){say('No transactions found. Check that the file has a date column and amounts, or paste the rows instead.');render();return}
 render();location.hash='home';say('Read '+r.n+' spending rows. Found '+r.s+' subscriptions and '+r.b+' other purchases. '+r.c+' credits skipped. Set how often you use each subscription so the detector can judge it.')}
-$('file').onchange=function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){doImport(String(fr.result))};fr.onerror=function(){say('Could not read that file.')};fr.readAsText(f);e.target.value=''};
+function cleanName(n){var o=n,x;n=n.replace(/[0-9]{1,2}[/][0-9]{1,2}( |$)/g,' ').replace(/[0-9]{6,}/g,' ').replace(/\+[0-9 ()-]{7,}/g,' ');
+for(var i=0;i<4;i++){x=n.replace(/^ *(purchase|pos|sale debit|debit advice|debit auth|pre[- ]auth(?:orization)?(?: debit)?|debit|card txn|card|dbt|pymt|payment|fpx|ibg|duitnow|qr|instant transfer|fund transfer|transfer|tfr|ibk|ceft|auth|recurring|spend|trx|txn)( +|$)/i,'');if(x===n)break;n=x}
+n=n.replace(/[*]+/g,' ').replace(/ +/g,' ').trim();if(/tryhackme/i.test(n))return'TryHackMe';return n.length>2?n:o}
+function pdfTx(lines){var tx=[],cr=0,prev=null,last=null,AM=/[0-9][0-9,]*[.][0-9]{2}( ?[+-](?= |$))?/g,DS=/^([0-9]{1,2}[-/ ][0-9A-Za-z]{2,3}[-/ ,]*[0-9]{2,4}|[0-9]{4}-[0-9]{2}-[0-9]{2})/;
+lines.forEach(function(l){l=l.replace(/ +/g,' ').trim();if(!l)return;
+var m=l.match(DS),d=m?pdate(m[0]):null,am=l.match(AM)||[];
+if(!d){if(last&&!am.length&&last.name.length<70&&!/page|statement|total|balance|baki/i.test(l))last.name+=' '+l;return}
+if(/beginning balance|opening balance|baki awal|brought forward/i.test(l)){if(am.length)prev=num(am[am.length-1]);last=null;return}
+if(/ending balance|closing balance|total debit|total credit|baki akhir|carried forward/i.test(l)){last=null;return}
+if(!am.length){last=null;return}
+var body=l.slice(m[0].length).replace(AM,' ').replace(/ +/g,' ').trim(),ta=am[0],amt=Math.abs(num(ta)),sg=ta.trim().slice(-1),bal=am.length>1?num(am[am.length-1]):null,dir=null;
+if(bal!==null&&prev!==null){if(Math.abs(prev-amt-bal)<.02)dir='d';else if(Math.abs(prev+amt-bal)<.02)dir='c'}
+if(!dir){if(sg==='-'||/ dr( |$)/i.test(l))dir='d';else if(sg==='+'||/ cr( |$)/i.test(l))dir='c';else dir=/salary|gaji|deposit|refund|credit|transfer from|cashback|interest|received|from /i.test(body)?'c':'d'}
+if(bal!==null)prev=bal;
+if(dir==='c'||!(amt>0)){cr++;last=null;return}
+last={date:d,name:body||'Unknown',amt:amt};tx.push(last)});
+tx.forEach(function(x){x.name=cleanName(x.name)});return{tx:tx,cr:cr}}
+var pwUp=null;
+function pdone(r){render();location.hash='home';say('Read '+r.n+' spending rows from your PDF. Found '+r.s+' subscriptions and '+r.b+' other purchases. '+r.c+' credits skipped. Set how often you use each subscription so the detector can judge it.')}
+function pfin(lines){var p=pdfTx(lines);if(!p.tx.length){say('No transactions found. If this is a scanned or image PDF I cannot read it. Try the CSV from your bank app, or copy the text and paste it in.');return}pdone(analyse(p.tx,p.cr))}
+function doPdf(f){if(!window.pdfjsLib){say('The PDF reader did not load yet. Wait a moment and try again, or paste the statement text instead.');return}
+say('Reading '+f.name+'...');var fr=new FileReader();
+fr.onload=function(){var task=pdfjsLib.getDocument({data:new Uint8Array(fr.result)});
+task.onPassword=function(up,reason){pwUp=up;$('pw').hidden=false;$('pwin').value='';$('pwin').focus();say(reason===2?'Wrong password. Try again.':'This PDF is locked. Enter its password below.')};
+task.promise.then(function(pdf){$('pw').hidden=true;var lines=[],p=0;
+(function nxt(){if(p>=pdf.numPages){pfin(lines);return}p++;
+pdf.getPage(p).then(function(pg){return pg.getTextContent()}).then(function(tc){var rows={};
+tc.items.forEach(function(it){var y=Math.round(it.transform[5]/3);(rows[y]=rows[y]||[]).push(it)});
+Object.keys(rows).map(Number).sort(function(a,b){return b-a}).forEach(function(y){lines.push(rows[y].sort(function(a,b){return a.transform[4]-b.transform[4]}).map(function(i){return i.str}).join(' '))});nxt()}).catch(function(){say('Could not read page '+p+' of the PDF.')})})()
+},function(){say('Could not open that PDF. It may be damaged or the password was wrong.')})};
+fr.readAsArrayBuffer(f)}
+$('pwgo').onclick=function(){if(pwUp)pwUp($('pwin').value)};
+$('file').onchange=function(e){var f=e.target.files[0];if(!f)return;if(/[.]pdf$/i.test(f.name)||f.type==='application/pdf'){doPdf(f);e.target.value='';return}var fr=new FileReader();fr.onload=function(){doImport(String(fr.result))};fr.onerror=function(){say('Could not read that file.')};fr.readAsText(f);e.target.value=''};
 $('readpaste').onclick=function(){doImport($('paste').value)};
-$('sample').onclick=function(){S={subs:[],buys:[]};var L=['Date,Description,Debit,Credit,Balance'],dm=function(n){var d=add(today,n);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()},row=function(n,t,a){L.push(dm(n)+','+t+','+a.toFixed(2)+',,')};
+$('sample').onclick=function(){S={subs:[],buys:[],tx:[]};var L=['Date,Description,Debit,Credit,Balance'],dm=function(n){var d=add(today,n);return p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()},row=function(n,t,a){L.push(dm(n)+','+t+','+a.toFixed(2)+',,')};
 row(-50,'NETFLIX.COM',17);row(-20,'NETFLIX.COM',17);row(-47,'SPOTIFY STUDENT',6.9);row(-17,'SPOTIFY STUDENT',6.9);row(-44,'ANYTIME FITNESS',80);row(-14,'ANYTIME FITNESS',80);row(-40,'DISNEY PLUS HOTSTAR',14.9);row(-10,'DISNEY PLUS HOTSTAR',14.9);
 for(var i=1;i<=40;i++){if(i%5)row(-i,'KEDAI KOPI AH HOCK',4.5);if(i%4===0)row(-i,'TEALIVE 1 UTAMA',12.9);if(i%7===0)row(-i,'GRAB*A-'+(1000+i*37),8+i%5*3.5)}
 row(-6,'SHOPEE MALAYSIA',189);L.push(dm(-25)+',SALARY,,1800.00,');
 var t=L.join('\n');$('paste').value=t;doImport(t)};
+function mergeRecords(current,incoming,keyOf){var out=current.slice(),seen={};out.forEach(function(x){seen[keyOf(x)]=1});incoming.forEach(function(x){var k=keyOf(x);if(!seen[k]){seen[k]=1;out.push(x)}});return out}
+$('export-data').onclick=function(){var blob=new Blob([JSON.stringify({subs:S.subs,buys:S.buys,tx:S.tx},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='where-did-my-money-go-'+iso(today)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);say('Downloaded a backup of your local data.')};
+$('import-data').onclick=function(){$('backup-file').click()};
+$('backup-file').onchange=function(e){var f=e.target.files[0];if(!f)return;var fr=new FileReader();fr.onload=function(){var data;try{data=JSON.parse(String(fr.result))}catch(error){say('That backup is not valid JSON.');return}
+if(!data||!Array.isArray(data.subs)||!Array.isArray(data.buys)){say('That file is not a WhereDidMyMoneyGo backup.');return}
+S.subs=mergeRecords(S.subs,data.subs,function(s){return nk(s.name)||String(s.name).toLowerCase()});
+S.buys=mergeRecords(S.buys,data.buys,function(b){return b.id||txKey(b)});
+S.tx=mergeRecords(S.tx,Array.isArray(data.tx)?data.tx:[],txKey);render();say('Backup merged with your current data.');};fr.onerror=function(){say('Could not read that backup file.')};fr.readAsText(f);e.target.value=''};
 function delSub(i){S.subs.splice(i,1);render()}
 function delBuy(i){S.buys.splice(i,1);render()}
 $('addsub').onclick=function(){var n=$('sn').value.trim(),a=parseFloat($('sa').value);
@@ -305,50 +417,132 @@ $('addsub').onclick=function(){var n=$('sn').value.trim(),a=parseFloat($('sa').v
  $('sn').value='';$('sa').value='';say('Added '+n+'.');render()};
 $('addbuy').onclick=function(){var n=$('bn').value.trim(),a=parseFloat($('ba').value);
  if(!n||!(a>0)){say('Add what you bought and an amount above 0.');return}
- S.buys.push({name:n,amt:a,date:$('bd').value||iso(today),cat:$('bk').value});
+ S.buys.push({id:'manual-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),name:n,amt:a,date:$('bd').value||iso(today),cat:$('bk').value});
  $('bn').value='';$('ba').value='';say('Logged '+n+'.');render()};
 $('demo').onclick=function(){
  var f=function(n){return iso(add(today,n))};
  S.subs=[{name:'Netflix',amt:17,cycle:'monthly',next:f(3),cat:'Streaming',use:'sometimes'},{name:'Disney+ Hotstar',amt:14.9,cycle:'monthly',next:f(9),cat:'Streaming',use:'rarely'},{name:'Spotify Student',amt:6.9,cycle:'monthly',next:f(12),cat:'Music',use:'often'},{name:'Gym membership',amt:80,cycle:'monthly',next:f(5),cat:'Fitness',use:'never'},{name:'iCloud 200GB',amt:11.9,cycle:'monthly',next:f(20),cat:'Cloud',use:'often'},{name:'Canva Pro',amt:249,cycle:'yearly',next:f(18),cat:'Apps',use:'rarely'}];
- S.buys=[];for(var i=1;i<=30;i++){if(i%5!==0)S.buys.push({name:'Kopi ais',amt:4.5,date:f(-i),cat:'Food and drink'});if(i%4===0)S.buys.push({name:'Bubble tea',amt:12.9,date:f(-i),cat:'Food and drink'});if(i%3===0)S.buys.push({name:'Nasi lemak',amt:6,date:f(-i),cat:'Food and drink'});if(i%7===0)S.buys.push({name:'Grab',amt:11,date:f(-i),cat:'Transport'})}
+ S.buys=[];S.tx=[];for(var i=1;i<=30;i++){if(i%5!==0)S.buys.push({name:'Kopi ais',amt:4.5,date:f(-i),cat:'Food and drink'});if(i%4===0)S.buys.push({name:'Bubble tea',amt:12.9,date:f(-i),cat:'Food and drink'});if(i%3===0)S.buys.push({name:'Nasi lemak',amt:6,date:f(-i),cat:'Food and drink'});if(i%7===0)S.buys.push({name:'Grab',amt:11,date:f(-i),cat:'Transport'})}
  S.buys.push({name:'Grab to KLIA',amt:68,date:f(-6),cat:'Transport'});
  say('Sample data loaded. Clear everything to start with your own.');render()};
-$('clear').onclick=function(){if($('clear').dataset.sure){S={subs:[],buys:[]};$('clear').textContent='Clear everything';delete $('clear').dataset.sure;say('Everything cleared.');render()}else{$('clear').dataset.sure=1;$('clear').textContent='Tap again to confirm';say('This deletes all your subscriptions and purchases.')}};
+$('clear').onclick=function(){if($('clear').dataset.sure){S={subs:[],buys:[],tx:[]};$('clear').textContent='Clear everything';delete $('clear').dataset.sure;say('Everything cleared.');render()}else{$('clear').dataset.sure=1;$('clear').textContent='Tap again to confirm';say('This deletes all your subscriptions, purchases and imported history.')}};
 $('copy').onclick=function(){var d=detect(),m=S.subs.reduce(function(s,x){return s+mo(x)},0);
  var t='My WhereDidMyMoneyGo report\nSubscriptions: '+rm(m)+'/month ('+rm(m*12)+'/year)\nPossible savings: '+rm(d.save)+'/month\n'+d.L.map(function(l){return '- '+l.t.replace(/<[^>]+>/g,'')}).join('\n');
  try{navigator.clipboard.writeText(t).then(function(){say('Summary copied. Share it with your housemates.')},function(){say('Could not copy. Your browser blocked it.')})}catch(e){say('Could not copy. Your browser blocked it.')}};
 $('bd').value=iso(today);$('sd').value=iso(add(today,7));
-var PG=['home','subs','spend','add'];
-function go(){var h=(location.hash||'#home').slice(1);if(PG.indexOf(h)<0)h='home';
+$('spend-month').onchange=function(){spendMonth=this.value;spendPage=1;render()};
+var PG=['welcome','home','subs','spend','add'];
+function go(){var h=location.hash.slice(1);if(!h)h=(S.subs.length||S.buys.length)?'home':'welcome';if(PG.indexOf(h)<0)h='home';
 PG.forEach(function(p){$('p-'+p).classList.toggle('on',p===h)});
 document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-$('hero').hidden=h!=='home';window.scrollTo(0,0)}
+$('hero').hidden=h!=='home';document.body.classList.toggle('lpg',h==='welcome');window.scrollTo(0,0)}
+$('lsample').onclick=function(){$('sample').click()};
 window.addEventListener('hashchange',go);
 render();go();
 </script>
 <script type="module">
-import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-// 1) Paste your Firebase web app config here (Project settings > Your apps > Web app)
-const firebaseConfig={apiKey:"PASTE_API_KEY",authDomain:"PASTE_PROJECT_ID.firebaseapp.com",projectId:"PASTE_PROJECT_ID",appId:"PASTE_APP_ID"};
-const box=document.getElementById('cloud');
-if(firebaseConfig.apiKey.indexOf('PASTE')===0){box.textContent='Cloud sync is off. Add your Firebase config to turn it on. Data is saved on this device only.'}
-else{
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let user=null,timer=null;
-const orig=window.save;
-window.save=function(){orig();if(!user)return;clearTimeout(timer);
- timer=setTimeout(function(){setDoc(doc(db,'users',user.uid),{data:JSON.stringify(window.S),updated:Date.now()}).catch(function(){box.textContent='Could not sync. Check your connection.'})},800)};
-function btn(label,fn){const b=document.createElement('button');b.className='ghost';b.textContent=label;b.onclick=fn;return b}
-function ui(){box.textContent='';
- if(user){box.append('Synced as '+(user.displayName||user.email)+'  ',btn('Sign out',function(){signOut(auth)}))}
- else{box.append(btn('Sign in with Google to sync',function(){signInWithPopup(auth,new GoogleAuthProvider()).catch(function(){box.textContent='Sign in was cancelled or blocked.'})}))}}
-onAuthStateChanged(auth,async function(u){user=u;ui();if(!u)return;
- try{const s=await getDoc(doc(db,'users',u.uid));
-  if(s.exists()){const d=JSON.parse(s.data().data);if(d&&d.subs&&d.buys){window.S=d;window.render()}}
-  else{window.save()}
- }catch(e){box.textContent='Could not load your cloud data.'}});
+const statusEl=document.getElementById('cloud-status');
+const signInButton=document.getElementById('cloud-signin');
+const signOutButton=document.getElementById('cloud-signout');
+const config=window.FIREBASE_CONFIG;
+const configured=config&&config.apiKey!=='PASTE_WEB_API_KEY'&&config.projectId!=='YOUR_PROJECT_ID'&&config.appId!=='PASTE_WEB_APP_ID';
+
+if(!configured){
+ statusEl.textContent='Firebase is not configured yet. Follow the setup steps in README.md; until then, data stays in this browser.';
+}else{
+ try{
+  const appSdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+  const authSdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+  const dbSdk=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+  const app=appSdk.initializeApp(config);
+  const auth=authSdk.getAuth(app);
+  const db=dbSdk.getFirestore(app);
+  const provider=new authSdk.GoogleAuthProvider();
+  let activeUser=null,loading=false,syncTimer=null,lastPayload='';
+
+  function stateData(value){
+   return{subs:Array.isArray(value&&value.subs)?value.subs:[],buys:Array.isArray(value&&value.buys)?value.buys:[],tx:Array.isArray(value&&value.tx)?value.tx:[]}
+  }
+  function mergeRows(remote,local,keyOf){
+   const out=[],seen={};
+   remote.concat(local).forEach(function(item){const key=keyOf(item);if(!seen[key]){seen[key]=1;out.push(item)}});
+   return out
+  }
+  function mergeState(remote,local){
+   remote=stateData(remote);local=stateData(local);
+   return{
+    subs:mergeRows(remote.subs,local.subs,function(s){return window.nk(s.name)||s.name.toLowerCase()}),
+    buys:mergeRows(remote.buys,local.buys,function(b){return b.id||window.txKey(b)}),
+    tx:mergeRows(remote.tx,local.tx,window.txKey)
+   }
+  }
+  function userRef(){return dbSdk.doc(db,'users',activeUser.uid,'data','state')}
+  async function syncNow(force){
+   if(!activeUser||loading)return;
+   const user=activeUser,ref=userRef();
+   const payload=JSON.stringify(stateData(window.S));
+   if(!force&&payload===lastPayload)return;
+   statusEl.textContent='Syncing data to Firebase...';
+   try{
+    await dbSdk.setDoc(ref,{state:JSON.parse(payload),updatedAt:Date.now()});
+    if(activeUser!==user)return;
+    lastPayload=payload;
+    statusEl.textContent='Synced to Firebase as '+(user.displayName||user.email||'your Google account')+'.';
+   }catch(error){
+    if(activeUser!==user)return;
+    statusEl.textContent='Firebase sync failed: '+(error.code||error.message||'unknown error')+'. Check Firestore setup and security rules.';
+    window.say('Firebase sync failed. Your local copy is still available.');
+    console.error('Firebase sync failed',error);
+   }
+  }
+  window.cloudSync=function(){
+   if(!activeUser||loading)return;
+   clearTimeout(syncTimer);
+   syncTimer=setTimeout(function(){syncNow(false)},700);
+  };
+  signInButton.hidden=false;
+  signOutButton.hidden=true;
+  statusEl.textContent='Sign in with Google to sync your data to Firebase.';
+  signInButton.onclick=function(){
+   authSdk.signInWithPopup(auth,provider).catch(function(error){
+    statusEl.textContent='Google sign-in failed: '+(error.code||error.message||'unknown error');
+    window.say('Could not sign in to Firebase.');
+   });
+  };
+  signOutButton.onclick=function(){
+   authSdk.signOut(auth).catch(function(error){
+    statusEl.textContent='Sign-out failed: '+(error.code||error.message||'unknown error');
+   });
+  };
+  authSdk.onAuthStateChanged(auth,async function(user){
+   activeUser=user;
+   signInButton.hidden=!!user;
+   signOutButton.hidden=!user;
+   if(!user){
+    loading=false;lastPayload='';
+    statusEl.textContent='Signed out. Your current browser copy remains saved on this device.';
+    return;
+   }
+   loading=true;
+   statusEl.textContent='Loading your Firebase data...';
+   try{
+    const snapshot=await dbSdk.getDoc(userRef());
+    const remote=snapshot.exists()?snapshot.data().state:null;
+    window.S=mergeState(remote,window.S);
+    window.render();
+    loading=false;
+    await syncNow(true);
+   }catch(error){
+    loading=false;
+    statusEl.textContent='Could not load Firebase data: '+(error.code||error.message||'unknown error')+'. Check Firestore security rules.';
+    window.say('Could not load Firebase data. Your local copy is unchanged.');
+    console.error('Firebase load failed',error);
+   }
+  });
+ }catch(error){
+  statusEl.textContent='Firebase could not initialize: '+(error.message||'check your internet connection and Web App config')+'.';
+  console.error('Firebase initialization failed',error);
+ }
 }
 </script>
 </body>
